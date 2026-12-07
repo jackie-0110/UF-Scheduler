@@ -64,6 +64,13 @@ const Footer = () => {
         >
           About
         </a>
+        {" | "}
+        <a
+          href="/feedback"
+          style={{ color: "inherit", textDecoration: "underline" }}
+        >
+          Feedback
+        </a>
       </p>
     </div>
   );

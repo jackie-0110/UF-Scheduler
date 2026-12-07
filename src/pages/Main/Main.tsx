@@ -5,13 +5,11 @@ import "./MainStyles.css";
 import { Course } from "../../components/CourseUI/CourseTypes";
 import Calendar from "../../components/Calendar/Calendar";
 import Header from "../../components/Header/Header";
-import { AiOutlineMessage, AiOutlineCalendar, AiOutlineSchedule } from "react-icons/ai";
+import { AiOutlineCalendar, AiOutlineSchedule } from "react-icons/ai";
 import { PiGraphFill } from "react-icons/pi";
-import { IoClose, IoGridOutline, IoSearch } from "react-icons/io5";
+import { IoGridOutline, IoSearch } from "react-icons/io5";
 import { fetchEventSource } from "@microsoft/fetch-event-source";
 import Footer from "../../components/Footer/Footer";
-import Chat from "../../components/Chat/LiveChat";
-import AIChat from "../../components/Chat/AIChat";
 import ModelPlan from "../../components/ModelPlan/ModelPlan";
 import Planner from "../../components/Planner/Planner";
 import Graph from "../../components/Cytoscape/Graph";
@@ -82,12 +80,6 @@ const Main = () => {
   // On small screens only one of the two panes is visible at a time
   const [mobilePane, setMobilePane] = useState<"courses" | "view">("courses");
 
-  // Live chat and the AI assistant share one panel, closed until asked for
-  const [isChatOpen, setIsChatOpen] = useState<boolean>(false);
-  const [chatTab, setChatTab] = useState<"live" | "ai">("live");
-  const isChatVisible = isChatOpen && chatTab === "live";
-  
-  const [hasNewMessage, setHasNewMessage] = useState<boolean>(false);
 
   const [customAppointments, setCustomAppointments] = useState<any[]>(() => {
     const storedCustomAppointment = localStorage.getItem(
@@ -142,10 +134,7 @@ const Main = () => {
             break;
           }
           case "switch_scheduler_view":
-            if (action.arguments.view === "ai") {
-              setChatTab("ai");
-              setIsChatOpen(true);
-            } else if (action.arguments.view !== "map") {
+            if (action.arguments.view !== "ai" && action.arguments.view !== "map") {
               showView(
                 action.arguments.view as "calendar" | "graph" | "map" | "plan" | "planner"
               );
@@ -209,21 +198,6 @@ const Main = () => {
     return /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(
       navigator.userAgent
     );
-  };
-
-  const handleNewMessage = useCallback(() => {
-    if (!isChatVisible) {
-      setHasNewMessage(true);
-    }
-  }, [isChatVisible]);
-
-  const openChat = (tab: "live" | "ai") => {
-    setChatTab(tab);
-    setIsChatOpen(true);
-    if (tab === "live") {
-      setHasNewMessage(false);
-      localStorage.setItem("lastReadTimestamp", new Date().toISOString());
-    }
   };
 
   useEffect(() => {
@@ -295,54 +269,6 @@ const Main = () => {
         currentView === "planner" ? " planner-active" : ""
       }`}
     >
-      <div className={`chat-dock ${isChatOpen ? "open" : ""}`}>
-        <div className="chat-dock-tabs" role="tablist">
-          <button
-            role="tab"
-            aria-selected={chatTab === "live"}
-            className={chatTab === "live" ? "active" : ""}
-            onClick={() => openChat("live")}
-          >
-            Live chat
-            {hasNewMessage && <span className="badge"></span>}
-          </button>
-          <button
-            role="tab"
-            aria-selected={chatTab === "ai"}
-            className={chatTab === "ai" ? "active" : ""}
-            onClick={() => openChat("ai")}
-          >
-            AI assistant
-          </button>
-          <button
-            className="chat-dock-close"
-            aria-label="Close chat"
-            onClick={() => setIsChatOpen(false)}
-          >
-            <IoClose size={20} />
-          </button>
-        </div>
-        <div className="chat-dock-pane" hidden={chatTab !== "live"}>
-          <Chat
-            isChatVisible={isChatVisible}
-            setIsChatVisible={setIsChatOpen}
-            handleNewMessage={handleNewMessage}
-          />
-        </div>
-        <div className="chat-dock-pane" hidden={chatTab !== "ai"}>
-          <AIChat />
-        </div>
-      </div>
-      <button
-        className={`chat-toggle-button ${isChatOpen ? "hide" : "visible"} ${
-          hasNewMessage ? "wiggle" : ""
-        }`}
-        onClick={() => openChat(chatTab)}
-        aria-label="Open chat"
-      >
-        <AiOutlineMessage size={28} style={{ transform: "scaleX(-1)" }} />
-        {hasNewMessage && <span className="badge"></span>}
-      </button>
       <Header
         showView={showView}
         currentView={currentView}

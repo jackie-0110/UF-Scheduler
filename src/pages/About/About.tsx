@@ -1,5 +1,4 @@
 import React from "react";
-import LinkedInProfileBadge from "react-linkedin-profile-badge";
 import Footer from "../../components/Footer/Footer";
 import "../../components/Header/HeaderStyles.css";
 import "./AboutStyles.css";
@@ -43,7 +42,8 @@ const AboutPage: React.FC = () => {
               marginBottom: "20px",
             }}
           >
-            Maintained and updated weekly by Andy Chen since July 2023.{" "}
+            Maintained by Andy Chen from July 2023 to May 2026, and by Jackie
+            Courtney since October 2026.
           </p>
           <p
             style={{
@@ -82,27 +82,22 @@ const AboutPage: React.FC = () => {
           >
             Contact
           </h2>
-          <div
-            style={{
-              display: "flex",
-              justifyContent: "space-between",
-              alignItems: "start",
-            }}
-          >
+          <p style={{ lineHeight: "1.6", fontSize: "1.2em" }}>
+            Found a bug or have an idea?{" "}
+            <a href="/feedback" className="text-accent-1 hover:underline">
+              Send feedback
+            </a>{" "}
+            or open an issue on{" "}
             <a
-              href="mailto: andy.chen@ufl.edu"
+              href="https://github.com/jackie-0110/UF-Scheduler/issues"
+              target="_blank"
+              rel="noreferrer"
               className="text-accent-1 hover:underline"
-              style={{ lineHeight: "1.6", fontSize: "1.2em" }}
             >
-              andy.chen@ufl.edu
+              GitHub
             </a>
-            <LinkedInProfileBadge
-              profileId="andy-chen67"
-              theme="light"
-              size="large"
-              orientation="horizontal"
-            />
-          </div>
+            .
+          </p>
         </div>
         <Footer />
       </div>
