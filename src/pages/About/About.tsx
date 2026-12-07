@@ -83,7 +83,11 @@ const AboutPage: React.FC = () => {
             Contact
           </h2>
           <p style={{ lineHeight: "1.6", fontSize: "1.2em" }}>
-            Found a bug or have an idea? Open an issue on{" "}
+            Found a bug or have an idea?{" "}
+            <a href="/feedback" className="text-accent-1 hover:underline">
+              Send feedback
+            </a>{" "}
+            or open an issue on{" "}
             <a
               href="https://github.com/jackie-0110/UF-Scheduler/issues"
               target="_blank"
